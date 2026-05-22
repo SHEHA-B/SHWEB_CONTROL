@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>NEXUS DIGITAL — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+  <div class="admin-login" id="adminLogin">
+    <div class="login-box">
+      <div class="login-glow"></div>
+      <div class="login-logo">NEXUS<span>ADMIN</span></div>
+      <h2>Secure Access</h2>
+      <p>Administrator credentials required</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="adminUser" placeholder="admin" required/>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPass" placeholder="••••••••" required/>
+        </div>
+        <div class="login-error hidden" id="loginError">Invalid credentials</div>
+        <button type="submit" class="btn-login">Access Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="admin-dashboard hidden" id="adminDashboard">
+    <aside class="sidebar">
+      <div class="sidebar-logo">NEXUS<span>ADMIN</span></div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="overview"><span class="ni">◈</span>Overview</a>
+        <a href="#" class="nav-item" data-tab="visitors"><span class="ni">◉</span>Visitors</a>
+        <a href="#" class="nav-item" data-tab="analytics"><span class="ni">⬡</span>Analytics</a>
+        <a href="#" class="nav-item" data-tab="orders"><span class="ni">⬟</span>Orders</a>
+        <a href="#" class="nav-item" data-tab="clients"><span class="ni">◎</span>Clients</a>
+        <a href="#" class="nav-item" data-tab="traffic"><span class="ni">⬢</span>Traffic</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-main">
+      <header class="dash-header">
+        <div>
+          <h1 class="dash-title">Dashboard</h1>
+          <p class="dash-sub" id="dashTime"></p>
+        </div>
+        <div class="dash-header-right">
+          <div class="live-badge"><span class="live-dot"></span>LIVE</div>
+          <div class="admin-avatar">AD</div>
+        </div>
+      </header>
+
+      <!-- OVERVIEW TAB -->
+      <div class="tab-content active" id="tab-overview">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="sc-icon gold">◈</div>
+            <div class="sc-value" id="totalVisitors">0</div>
+            <div class="sc-label">Total Visitors</div>
+            <div class="sc-trend up">+12% this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon blue">◉</div>
+            <div class="sc-value" id="activeUsers">0</div>
+            <div class="sc-label">Active Sessions</div>
+            <div class="sc-trend up">Live now</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon green">⬡</div>
+            <div class="sc-value" id="returningVisitors">0</div>
+            <div class="sc-label">Returning Visitors</div>
+            <div class="sc-trend up">+8% this month</div>
+          </div>
+          <div class="stat-card">
+            <div class="sc-icon purple">⬟</div>
+            <div class="sc-value" id="totalInteractions">0</div>
+            <div class="sc-label">Interactions</div>
+            <div class="sc-trend up">+24% today</div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <div class="card-header"><h3>Recent Visitors</h3><span class="badge">Live</span></div>
+            <div class="table-wrap">
+              <table class="data-table" id="recentVisitorsTable">
+                <thead><tr><th>Name</th><th>Phone</th><th>Time</th><th>Device</th><th>Status</th></tr></thead>
+                <tbody id="recentVisitorsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="card-header"><h3>Package Interest</h3></div>
+            <div class="chart-bars" id="packageChart"></div>
+          </div>
+        </div>
+
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <div class="card-header"><h3>Device Breakdown</h3></div>
+            <div class="device-stats" id="deviceStats"></div>
+          </div>
+          <div class="dash-card">
+            <div class="card-header"><h3>Session Activity</h3></div>
+            <div class="activity-feed" id="activityFeed"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VISITORS TAB -->
+      <div class="tab-content hidden" id="tab-visitors">
+        <div class="dash-card full-width">
+          <div class="card-header">
+            <h3>Complete Visitor Database</h3>
+            <div class="card-actions">
+              <input type="text" class="search-input" id="visitorSearch" placeholder="Search visitors..."/>
+              <button class="btn-export" id="exportBtn">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="fullVisitorsTable">
+              <thead><tr><th>#</th><th>Name</th><th>Phone</th><th>Date</th><th>Time</th><th>Browser</th><th>Screen</th><th>Language</th><th>Returning</th><th>Interactions</th></tr></thead>
+              <tbody id="fullVisitorsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS TAB -->
+      <div class="tab-content hidden" id="tab-analytics">
+        <div class="stats-grid">
+          <div class="stat-card"><div class="sc-icon gold">◈</div><div class="sc-value">2,847</div><div class="sc-label">Page Views</div></div>
+          <div class="stat-card"><div class="sc-icon blue">◉</div><div class="sc-value">4m 32s</div><div class="sc-label">Avg Session</div></div>
+          <div class="stat-card"><div class="sc-icon green">⬡</div><div class="sc-value">68%</div><div class="sc-label">Engagement Rate</div></div>
+          <div class="stat-card"><div class="sc-icon purple">⬟</div><div class="sc-value">32%</div><div class="sc-label">Bounce Rate</div></div>
+        </div>
+        <div class="dash-card full-width">
+          <div class="card-header"><h3>Traffic Overview — Last 7 Days</h3></div>
+          <div class="traffic-chart" id="trafficChart"></div>
+        </div>
+      </div>
+
+      <!-- ORDERS TAB -->
+      <div class="tab-content hidden" id="tab-orders">
+        <div class="dash-card full-width">
+          <div class="card-header"><h3>Order Management</h3><button class="btn-export">+ New Order</button></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Order ID</th><th>Client</th><th>Package</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLIENTS TAB -->
+      <div class="tab-content hidden" id="tab-clients">
+        <div class="dash-card full-width">
+          <div class="card-header"><h3>Client Database</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>#</th><th>Name</th><th>Contact</th><th>Package</th><th>Value</th><th>Status</th></tr></thead>
+              <tbody id="clientsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAFFIC TAB -->
+      <div class="tab-content hidden" id="tab-traffic">
+        <div class="dash-grid-2">
+          <div class="dash-card">
+            <div class="card-header"><h3>Top Sources</h3></div>
+            <div class="source-list" id="sourceList"></div>
+          </div>
+          <div class="dash-card">
+            <div class="card-header"><h3>Geographic Data</h3></div>
+            <div class="geo-list" id="geoList"></div>
+          </div>
+        </div>
+        <div class="dash-card full-width">
+          <div class="card-header"><h3>Hourly Traffic</h3></div>
+          <div class="hourly-chart" id="hourlyChart"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
